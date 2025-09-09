@@ -28,3 +28,4 @@ var mockTaskData = mutableStateListOf(
     TaskData(5, "Assistir série", "Assistir a série 'Stranger Things'", false),
     TaskData(6, "Cozinhar", "Cozinhar o jantar para a família", false)
 )
+

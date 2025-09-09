@@ -2,6 +2,7 @@
 
 package br.edu.satc.todolistcompose.ui.screens
 
+import android.content.Context
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -29,10 +30,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.room.ColumnInfo
+import androidx.room.Dao
+import androidx.room.Database
+import androidx.room.Entity
+import androidx.room.Insert
+import androidx.room.PrimaryKey
+import androidx.room.Query
+import androidx.room.Room
+import androidx.room.RoomDatabase
 import br.edu.satc.todolistcompose.data.TaskData
 import br.edu.satc.todolistcompose.mockTaskData
 import br.edu.satc.todolistcompose.ui.components.TaskCard
 import br.edu.satc.todolistcompose.ui.theme.ToDoListComposeTheme
+import kotlinx.coroutines.CoroutineName
 import kotlinx.coroutines.launch
 
 @Preview(showBackground = true)
@@ -55,6 +66,7 @@ fun HomeScreen() {
         NewTask()
     }
 }
+
 
 @Composable
 fun Content() {
@@ -129,6 +141,7 @@ fun NewTask() {
                         // Salva nova task
                         mockTaskData.add(
                             TaskData(
+                                id = 0,
                                 title = taskTitle,
                                 description = taskDescription,
                                 complete = false
@@ -146,3 +159,7 @@ fun NewTask() {
         }
     }
 }
+
+
+
+
